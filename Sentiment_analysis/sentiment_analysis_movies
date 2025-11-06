@@ -1,0 +1,30 @@
+
+####################################################################################
+
+from transformers import pipeline
+
+analyzer = pipeline(
+    "sentiment-analysis",
+    model="pysentimiento/robertuito-sentiment-analysis"
+)
+
+# Textos a analizar
+texts = [
+    "La película fue increíble, me encantó el guion y la actuación.",
+    "No entiendo cómo la gente puede disfrutar de algo tan aburrido.",
+    "Tuvo partes buenas, pero el final fue decepcionante.",
+    "Las interpretaciones lamentables pero la trama fue genial."
+]
+# Resultado
+for t in texts:
+    print(t)
+    print(analyzer(t))
+    print()
+
+from datasets import load_dataset
+
+dataset = load_dataset("allocine")  # francés
+dataset
+
+
+dataset = load_dataset("pysentimiento/pysentimiento-sentiment-analysis")
